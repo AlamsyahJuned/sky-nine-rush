@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sky Nine Rush — 60-Second Booth Aim Game</title>
+<meta name="description" content="Sky Nine Rush is a 60-second mouse and touch aim game built for event booths: hit the orbs, chase the gold, dodge the storm decoys, and climb the local leaderboard. No install, no network, no tutorial needed.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main class="shell">
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true"></span>
+      <div>
+        <h1>Sky Nine Rush</h1>
+        <p>60 seconds. Hit the orbs. Dodge the storm.</p>
+      </div>
+    </div>
+    <div class="top-actions">
+      <button id="soundBtn" type="button" aria-pressed="true">Sound: On</button>
+      <button id="fullscreenBtn" type="button">Fullscreen</button>
+      <button id="resetBtn" type="button">Reset</button>
+    </div>
+  </header>
+
+  <section class="layout">
+    <div class="stage-wrap">
+      <div class="hud" aria-live="off">
+        <div class="hud-item"><span class="hud-label">Score</span><strong id="hudScore">0</strong></div>
+        <div class="hud-item"><span class="hud-label">Combo</span><strong id="hudCombo">x1</strong></div>
+        <div class="hud-item"><span class="hud-label">Accuracy</span><strong id="hudAccuracy">100%</strong></div>
+        <div class="hud-item"><span class="hud-label">Phase</span><strong id="hudPhase">Ready</strong></div>
+        <div class="hud-item hud-time">
+          <span class="hud-label">Time</span><strong id="hudTime">60.0</strong>
+          <div class="timebar"><div id="timebarFill"></div></div>
+        </div>
+      </div>
+
+      <div class="stage" id="stage">
+        <canvas id="gameCanvas" width="960" height="540" aria-label="Sky Nine Rush game area. Click or tap the blue and gold orbs. Avoid the red storm decoys."></canvas>
+
+        <div class="overlay" id="startOverlay">
+          <h2>How fast is your flick?</h2>
+          <ul class="legend">
+            <li><span class="dot dot-orb" aria-hidden="true"></span><strong>Blue orb</strong> +100, builds your combo multiplier</li>
+            <li><span class="dot dot-gold" aria-hidden="true"></span><strong>Gold orb</strong> +300, small and gone in a blink</li>
+            <li><span class="dot dot-decoy" aria-hidden="true">✕</span><strong>Storm decoy</strong> −150 and −2 seconds. Do not touch it.</li>
+          </ul>
+          <p class="overlay-note">Mouse or touch. One session, 60 seconds, four phases that keep getting faster. Empty clicks and decoys break your combo; expired orbs just slip away.</p>
+          <button id="startBtn" class="primary" type="button">Start 60-second run</button>
+          <p class="keys">Keys: <kbd>Space</kbd> start &nbsp; <kbd>R</kbd> reset &nbsp; <kbd>F</kbd> fullscreen</p>
+        </div>
+
+        <div class="overlay hidden" id="pauseOverlay">
+          <h2>Paused</h2>
+          <p class="overlay-note">The run is frozen exactly where you left it.</p>
+          <button id="resumeBtn" class="primary" type="button">Resume</button>
+        </div>
+
+        <div class="overlay hidden" id="endOverlay">
+          <p class="grade-label">Final grade</p>
+          <div class="grade" id="finalGrade">B</div>
+          <div class="final-score" id="finalScore">0</div>
+          <dl class="stats">
+            <div><dt>Accuracy</dt><dd id="statAccuracy">–</dd></div>
+            <div><dt>Best combo</dt><dd id="statCombo">–</dd></div>
+            <div><dt>Avg reaction</dt><dd id="statReaction">–</dd></div>
+            <div><dt>Gold caught</dt><dd id="statGold">–</dd></div>
+          </dl>
+          <form id="scoreForm" class="score-form">
+            <label for="initialsInput">Your initials for the booth leaderboard</label>
+            <div class="score-form-row">
+              <input id="initialsInput" name="initials" maxlength="3" autocomplete="off" autocapitalize="characters" placeholder="ABC">
+              <button class="primary" type="submit" id="saveScoreBtn">Save score</button>
+            </div>
+            <p class="save-note" id="saveNote" role="status"></p>
+          </form>
+          <div class="end-actions">
+            <button id="againBtn" class="primary" type="button">Play again</button>
+            <button id="homeBtn" type="button">Back to start</button>
+          </div>
+        </div>
+      </div>
+
+      <p class="booth-note">Booth-ready: works fully offline, resets cleanly between players, and returns to the start screen on its own after 45 seconds idle on the score screen.</p>
+    </div>
+
+    <aside class="board" aria-label="Local leaderboard">
+      <h2>Booth leaderboard</h2>
+      <p class="board-note">Top 10 on this machine. Stored locally, no Wi-Fi needed.</p>
+      <ol id="leaderboardList" class="leaderboard"></ol>
+      <p id="leaderboardEmpty" class="board-empty">No scores yet. Be the first name on the board.</p>
+      <button id="clearBoardBtn" type="button" class="quiet">Clear leaderboard (staff)</button>
+    </aside>
+  </section>
+
+  <footer class="footer">
+    <p>Sky Nine Rush — an original event mini game. All artwork is drawn in code; all sound is synthesized in the browser. No downloads, no accounts, no tracking.</p>
+  </footer>
+</main>
+<script src="game-logic.js"></script>
+<script src="game.js"></script>
+</body>
+</html>

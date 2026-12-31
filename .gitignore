@@ -1,0 +1,6 @@
+# OS / editor noise. NOTE: .idea/ is intentionally NOT ignored — the
+# hackathon rules encourage committing it as JetBrains-tool evidence.
+.DS_Store
+Thumbs.db
+*.log
+node_modules/
